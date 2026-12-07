@@ -188,6 +188,14 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
 #videos .section-header { margin-bottom: 0; }
 #videos .social-links { margin: 0 auto 2.5rem; }
 
+/* Social & Contacts: contenuto centrato, contatti e firma sul fondo pagina */
+#videos#videos { display: flex; flex-direction: column; padding-bottom: 1.2rem; }
+#videos > :not(.section-arrow) { width: 100%; }
+#videos > .section-header { margin-top: auto; }
+#videos#videos > .section-arrow { position: relative !important; left: auto; bottom: auto; transform: none; flex-shrink: 0; margin: auto auto 0; }
+.contact-footer { text-align: center; }
+.contact-footer .section-tag { margin: 0.8rem 0 0; }
+
 /* Guide su una riga sola: le schede si stringono (fino a 170px) prima di andare a capo */
 @media (min-width: 769px) {
   #guide .guide-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
@@ -227,8 +235,7 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
 .contact-emails { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 1rem auto; }
 .email-link { color: var(--text-dim); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em; transition: color 0.3s; }
 .email-link:hover { color: var(--gold); }
-#videos > .section-tag { display: block; text-align: center; margin: 2rem auto 0; }
-#videos .footer-credit { margin-top: 1rem; }
+#videos .footer-credit { margin-top: 0.5rem; }
 .academy-intro { max-width: 700px; margin: 0 auto 5rem; text-align: center; }
 .academy-intro p { font-size: 0.95rem; line-height: 1.9; color: var(--text-dim); font-weight: 400; }
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
@@ -745,13 +752,15 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
     <div class="video-track" id="video-track"></div>
     <button type="button" class="video-arrow" data-dir="1" aria-label="Next video">&#8250;</button>
   </div>
+  <a class="section-arrow up" href="#home" aria-label="Back to top"></a>
+  <div class="contact-footer">
   <span class="section-tag" data-i18n="tag_business">Per proposte commerciali</span>
   <div class="contact-emails">
     <a href="mailto:lorenzomuselli001@gmail.com" class="email-link">lorenzomuselli001@gmail.com</a>
     <a href="mailto:sgottigabriele@gmail.com" class="email-link">sgottigabriele@gmail.com</a>
   </div>
   <p class="footer-credit" data-i18n="made_by">Made by Francesco Kun</p>
-  <a class="section-arrow up" href="#home" aria-label="Back to top"></a>
+  </div>
 </section>
 
 <!-- CROP EDITOR MODAL -->
