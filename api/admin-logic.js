@@ -824,8 +824,8 @@
     { id: 'members', label: 'Il Team' },
     { id: 'academy', label: 'Academy' },
     { id: 'guide', label: 'Guide' },
-    { id: 'videos', label: 'Latest Video' },
-    { id: 'social', label: 'Social' }
+    { id: 'videos', label: 'Social' },
+    { id: 'social', label: 'Contacts' }
   ];
   var BG_ASPECTS = [{ label: '16:9', v: 16 / 9 }, { label: '21:9', v: 21 / 9 }, { label: '4:3', v: 4 / 3 }];
   // Anteprime in scala: 320px ≈ schermo desktop, 101px ≈ telefono
