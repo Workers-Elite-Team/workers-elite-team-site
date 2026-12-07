@@ -190,10 +190,10 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
 
 /* Guide e Latest Video ingrandite su desktop, in proporzione allo schermo */
 @media (min-width: 1025px) and (min-height: 700px) {
-  #guide .guide-grid { --guide-w: clamp(240px, min(28vh, 18vw), 300px); grid-template-columns: repeat(auto-fit, var(--guide-w)); }
-  #guide .guide-card { height: calc(var(--guide-w) * 1.83); }
-  #guide .guide-card-title { font-size: 1.1rem; }
-  #guide .btn-guide { font-size: 0.7rem; padding: 10px 18px; }
+  #guide .guide-grid { grid-template-columns: repeat(auto-fit, 260px); }
+  #guide .guide-card { height: 476px; }
+  /* Social: contenuto un po' più in alto del centro */
+  #videos { padding-top: 5rem; padding-bottom: calc(4rem + max(0px, 100vh - 850px) * 0.8); }
   .video-carousel { max-width: min(100%, 1560px); }
   .video-card-title { font-size: 0.95rem; }
   .video-card-date { font-size: 0.75rem; }
