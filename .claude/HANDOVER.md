@@ -1,6 +1,6 @@
 # Session Handover
 
-**Generated:** 2026-12-07T13:36:40Z
+**Generated:** 2026-12-07T13:48:32Z
 **Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
 **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
 
@@ -12,13 +12,14 @@
 |---------------|-------|
 | Branch        | `modifica` |
 | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
-| Last commit   | `54f8e84` â€” Carosello Latest Video |
-| Commit date   | 2026-12-07 14:27:52 +0100 |
+| Last commit   | `eb72a56` â€” Carosello Ciclico |
+| Commit date   | 2026-12-07 14:37:16 +0100 |
 | Commit author | FrancescoKun |
 
 ### Recent Commits (last 10)
 
 ```
+eb72a56 Carosello Ciclico
 54f8e84 Carosello Latest Video
 176aec1 Sfondi Matita
 b022d8b Insert Wallpaper
@@ -28,7 +29,6 @@ b032a10 Update index.html
 f756d5f Top risultati: mostra solo risultati interi, freccia sotto l'ultimo visibile
 cfa9321 Card aperta: rimossa linea e spazi sopra Date of birth
 ef88420 Revert "Aprire una card non allunga le altre della fila"
-ba8648d Revert "Uscita card: le altre della fila non si allungano durante l'animazione"
 ```
 
 ---
@@ -39,7 +39,7 @@ ba8648d Revert "Uscita card: le altre della fila non si allungano durante l'anim
 
 
 ### Unstaged changes
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 ### Staged files
 ```
@@ -77,23 +77,18 @@ server.js
 
 ```diff
 diff --git a/index.html b/index.html
-index 302ebd1..156b5db 100644
+index 156b5db..c526df3 100644
 --- a/index.html
 +++ b/index.html
-@@ -1091,7 +1091,12 @@ document.querySelectorAll('.video-arrow').forEach(function(btn) {
-   btn.addEventListener('click', function() {
-     const track = document.getElementById('video-track');
-     const card = track.querySelector('.video-card');
--    if (card) track.scrollBy({ left: Number(btn.dataset.dir) * (card.offsetWidth + 24) });
-+    if (!card) return;
-+    const dir = Number(btn.dataset.dir);
-+    const max = track.scrollWidth - track.clientWidth;
-+    const atEdge = dir > 0 ? track.scrollLeft >= max - 2 : track.scrollLeft <= 2;
-+    if (atEdge) track.scrollTo({ left: dir > 0 ? 0 : max });
-+    else track.scrollBy({ left: dir * (card.offsetWidth + 24) });
-   });
- });
- loadLatestVideos();
+@@ -163,7 +163,7 @@ section { position: relative; z-index: 1; }
+ 
+ /* GUIDE & SOCIAL */
+ #guide  { padding: 8rem 4rem; background: var(--black2); }
+-#social { padding: 8rem 4rem 2rem; background: var(--black); }
++#social { padding: 8rem 4rem 2rem; background: var(--black2); }
+ 
+ /* LATEST VIDEO */
+ #videos { padding: 8rem 4rem; background: var(--black); }
 ```
 
 ---
@@ -102,7 +97,6 @@ index 302ebd1..156b5db 100644
 
 *(Extracted from transcript â€” last 5 assistant responses)*
 
-- La sezione funziona. Nello screenshot desktop però la nuova voce "Video" fa arrivare il menu a toccare il selettore lingua. Controllo le larghezze più strette.
 - Ho aggiunto la sezione **Latest Video** tra Guide e Social & Contacts. Mostra gli ultimi 5 video lunghi del canale (niente Shorts) e al click apre YouTube in una nuova scheda.
 
 **Aggiornamento automatico:** il server legge il feed pubblico del canale, senza API key. Un nuovo video compare di norma e...
