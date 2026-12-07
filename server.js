@@ -4,6 +4,7 @@ const https      = require('https');
 const fs         = require('fs');
 const path       = require('path');
 const jwt        = require('jsonwebtoken');
+const { latestVideos } = require('./api/youtube');
 
 const app = express();
 app.use(cors({
@@ -94,6 +95,9 @@ app.get(['/api/get-photos', '/get-photos'], (req, res) => {
     res.json({});
   }
 });
+
+// ─── ULTIMI VIDEO YOUTUBE ─────────────────────────────────────────
+app.get(['/api/latest-videos', '/latest-videos'], latestVideos);
 
 // ─── LOGICA ADMIN ─────────────────────────────────────────────────────────────
 app.get(['/api/admin-logic', '/admin-logic'], authenticate, (req, res) => {
