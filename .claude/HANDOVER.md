@@ -1,6 +1,6 @@
 # Session Handover
 
-**Generated:** 2026-12-07T13:48:32Z
+**Generated:** 2026-12-07T13:50:10Z
 **Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
 **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
 
@@ -12,13 +12,14 @@
 |---------------|-------|
 | Branch        | `modifica` |
 | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
-| Last commit   | `eb72a56` â€” Carosello Ciclico |
-| Commit date   | 2026-12-07 14:37:16 +0100 |
+| Last commit   | `a39abd3` â€” Color Wallpaper |
+| Commit date   | 2026-12-07 14:49:03 +0100 |
 | Commit author | FrancescoKun |
 
 ### Recent Commits (last 10)
 
 ```
+a39abd3 Color Wallpaper
 eb72a56 Carosello Ciclico
 54f8e84 Carosello Latest Video
 176aec1 Sfondi Matita
@@ -28,7 +29,6 @@ b032a10 Update index.html
 68bd89a Ripristina animazione di scorrimento dei top risultati
 f756d5f Top risultati: mostra solo risultati interi, freccia sotto l'ultimo visibile
 cfa9321 Card aperta: rimossa linea e spazi sopra Date of birth
-ef88420 Revert "Aprire una card non allunga le altre della fila"
 ```
 
 ---
@@ -77,15 +77,15 @@ server.js
 
 ```diff
 diff --git a/index.html b/index.html
-index 156b5db..c526df3 100644
+index c526df3..156b5db 100644
 --- a/index.html
 +++ b/index.html
 @@ -163,7 +163,7 @@ section { position: relative; z-index: 1; }
  
  /* GUIDE & SOCIAL */
  #guide  { padding: 8rem 4rem; background: var(--black2); }
--#social { padding: 8rem 4rem 2rem; background: var(--black); }
-+#social { padding: 8rem 4rem 2rem; background: var(--black2); }
+-#social { padding: 8rem 4rem 2rem; background: var(--black2); }
++#social { padding: 8rem 4rem 2rem; background: var(--black); }
  
  /* LATEST VIDEO */
  #videos { padding: 8rem 4rem; background: var(--black); }
@@ -97,9 +97,6 @@ index 156b5db..c526df3 100644
 
 *(Extracted from transcript â€” last 5 assistant responses)*
 
-- Ho aggiunto la sezione **Latest Video** tra Guide e Social & Contacts. Mostra gli ultimi 5 video lunghi del canale (niente Shorts) e al click apre YouTube in una nuova scheda.
-
-**Aggiornamento automatico:** il server legge il feed pubblico del canale, senza API key. Un nuovo video compare di norma e...
 - Controllo prima come è installato, perché il comando dipende da quello.
 
 ---
