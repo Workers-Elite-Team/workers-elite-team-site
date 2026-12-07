@@ -1,6 +1,6 @@
 # Session Handover
 
-**Generated:** 2026-12-07T14:40:55Z
+**Generated:** 2026-12-07T15:03:12Z
 **Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
 **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
 
@@ -12,13 +12,14 @@
 |---------------|-------|
 | Branch        | `modifica` |
 | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
-| Last commit   | `ed9223d` â€” social & contacts |
-| Commit date   | 2026-12-07 15:38:20 +0100 |
+| Last commit   | `f8356ea` â€” Email & sign |
+| Commit date   | 2026-12-07 15:41:15 +0100 |
 | Commit author | FrancescoKun |
 
 ### Recent Commits (last 10)
 
 ```
+f8356ea Email & sign
 ed9223d social & contacts
 0c0d184 guide
 dcc73eb Resize #2
@@ -28,7 +29,6 @@ dcc73eb Resize #2
 b171c81 navigator
 ee02eea Editor
 d4630a2 rewind
-a39abd3 Color Wallpaper
 ```
 
 ---
@@ -39,7 +39,7 @@ a39abd3 Color Wallpaper
 
 
 ### Unstaged changes
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
 ### Staged files
 ```
@@ -70,51 +70,69 @@ index.html
 
 ```diff
 diff --git a/index.html b/index.html
-index 8e1c7ee..0566dff 100644
+index 0566dff..78e73f0 100644
 --- a/index.html
 +++ b/index.html
-@@ -188,6 +188,14 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
- #videos .section-header { margin-bottom: 0; }
- #videos .social-links { margin: 0 auto 2.5rem; }
+@@ -196,6 +196,12 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
+ .contact-footer { text-align: center; }
+ .contact-footer .section-tag { margin: 0.8rem 0 0; }
  
-+/* Social & Contacts: contenuto centrato, contatti e firma sul fondo pagina */
-+#videos#videos { display: flex; flex-direction: column; padding-bottom: 1.2rem; }
-+#videos > :not(.section-arrow) { width: 100%; }
-+#videos > .section-header { margin-top: auto; }
-+#videos#videos > .section-arrow { position: relative !important; left: auto; bottom: auto; transform: none; flex-shrink: 0; margin: auto auto 0; }
-+.contact-footer { text-align: center; }
-+.contact-footer .section-tag { margin: 0.8rem 0 0; }
++/* Finestre basse: intestazione del team piÃ¹ compatta, il resto lo fa fitTeam() */
++@media (min-width: 769px) and (max-height: 950px) {
++  #members .section-header { margin-bottom: 1.5rem; }
++  #members .section-header .section-divider { margin: 0.8rem auto; }
++}
 +
  /* Guide su una riga sola: le schede si stringono (fino a 170px) prima di andare a capo */
  @media (min-width: 769px) {
    #guide .guide-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
-@@ -227,8 +235,7 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
- .contact-emails { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 1rem auto; }
- .email-link { color: var(--text-dim); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em; transition: color 0.3s; }
- .email-link:hover { color: var(--gold); }
--#videos > .section-tag { display: block; text-align: center; margin: 2rem auto 0; }
--#videos .footer-credit { margin-top: 1rem; }
-+#videos .footer-credit { margin-top: 0.5rem; }
- .academy-intro { max-width: 700px; margin: 0 auto 5rem; text-align: center; }
- .academy-intro p { font-size: 0.95rem; line-height: 1.9; color: var(--text-dim); font-weight: 400; }
- .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
-@@ -745,13 +752,15 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
-     <div class="video-track" id="video-track"></div>
-     <button type="button" class="video-arrow" data-dir="1" aria-label="Next video">&#8250;</button>
-   </div>
-+  <a class="section-arrow up" href="#home" aria-label="Back to top"></a>
-+  <div class="contact-footer">
-   <span class="section-tag" data-i18n="tag_business">Per proposte commerciali</span>
-   <div class="contact-emails">
-     <a href="mailto:lorenzomuselli001@gmail.com" class="email-link">lorenzomuselli001@gmail.com</a>
-     <a href="mailto:sgottigabriele@gmail.com" class="email-link">sgottigabriele@gmail.com</a>
-   </div>
-   <p class="footer-credit" data-i18n="made_by">Made by Francesco Kun</p>
--  <a class="section-arrow up" href="#home" aria-label="Back to top"></a>
-+  </div>
- </section>
+@@ -462,6 +468,9 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
+   /* HERO â€” evita sovrapposizioni delle immagini a posizione libera su aspect ratio tablet */
+   .hero-img-wrapper { display: none !important; }
  
- <!-- CROP EDITOR MODAL -->
++  /* TEAM â€” 4 card per riga: con 6 il testo viene tagliato */
++  .member-card { flex: 0 0 calc((100% - 3 * 1.5rem) / 4); }
++
+ }
+ 
+ @media (max-width: 768px) {
+@@ -1263,7 +1272,7 @@ function balanceMemberGrid() {
+   const n = cards.length;
+   if (!n) return;
+   const w = window.innerWidth;
+-  const max = w > 768 ? 6 : w > 480 ? 4 : 2;
++  const max = w > 1024 ? 6 : w > 480 ? 4 : 2;
+   const perRow = Math.ceil(n / Math.ceil(n / max));
+   const gap = getComputedStyle(grid).rowGap;
+   for (let i = perRow; i < n; i += perRow) {
+@@ -1272,8 +1281,27 @@ function balanceMemberGrid() {
+     br.style.cssText = 'flex:0 0 100%;height:0;margin-top:-' + gap;
+     cards[i].before(br);
+   }
++  fitTeam();
++}
++// In finestra: rimpicciolisce le card finchÃ© la sezione sta in una schermata
++function fitTeam() {
++  const grid = document.getElementById('playersGrid');
++  const section = document.getElementById('members');
++  if (!grid || section.classList.contains('has-expanded')) return;
++  grid.style.zoom = '';
++  if (window.innerWidth <= 768) return;
++  let zoom = 1;
++  // due passate: rimpicciolendo, i testi vanno a capo in modo diverso
++  for (let pass = 0; pass < 2; pass++) {
++    const overflow = section.offsetHeight - window.innerHeight;
++    if (overflow <= 0) return;
++    const height = grid.getBoundingClientRect().height;
++    zoom = Math.max(0.6, zoom * (height - overflow) / height);
++    grid.style.zoom = zoom;
++  }
+ }
+ window.addEventListener('resize', balanceMemberGrid);
++document.fonts.ready.then(fitTeam);
+ 
+ function toggleMember(e, id) {
+   const card = e.currentTarget;
 ```
 
 ---
@@ -123,18 +141,6 @@ index 8e1c7ee..0566dff 100644
 
 *(Extracted from transcript â€” last 5 assistant responses)*
 
-- Fatto.
-
-**Dimensioni, a metà strada**
-- **Guide:** le schede sono circa 300×550 su un monitor 1920×1080 (all'inizio 240×440, l'ultima volta 356×652).
-- **Video:** sono tornati 3 visibili per volta, più larghi che all'inizio.
-
-**Social** (era Latest Video)
-- Sopra il titolo c'è "Follow Us" (in italia...
-- Ho fatto entrambe le modifiche.
-
-- **Guide:** le schede ora sono 260×476, solo poco più grandi delle originali (240×440). Titoli e pulsanti sono tornati alla dimensione di prima.
-- **Social:** il blocco con "Follow Us", titolo, loghi e video è salito di circa 85 px su uno schermo 1920×1080. Sale tut...
 - Ora le guide stanno su una riga finché c'è spazio: le schede si stringono prima di andare a capo.
 
 | Larghezza schermo | Guide su una riga |
@@ -152,6 +158,10 @@ Con le 4 guide attuali stanno su una riga in tutti e tre i casi. Oltre i limiti 
 - Ora "For business inquiries", le email e la firma sono sul bordo inferiore della pagina. La freccia per tornare alla Home è subito sopra, e il resto della sezione è centrato nello spazio rimanente.
 
 L'ho controllato con uno screenshot a 1920×1080. Nulla è ancora in commit.
+- Prima riproduco il problema a diverse dimensioni di finestra.
+- Ora in finestra le card del team si rimpiccioliscono in base allo spazio, e la sezione resta in una schermata senza arrivare ad Academy.
+
+- **Altezza ridotta:** le card scalano fino al 60%; ho compattato un po' anche l'intestazione. Con finestre normali (1600×800, 1536×730) le due file ci stanno, a ...
 
 ---
 
