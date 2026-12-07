@@ -1,6 +1,6 @@
 # Session Handover
 
-**Generated:** 2026-12-07T14:19:45Z
+**Generated:** 2026-12-07T14:25:20Z
 **Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
 **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
 
@@ -12,13 +12,14 @@
 |---------------|-------|
 | Branch        | `modifica` |
 | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
-| Last commit   | `b171c81` â€” navigator |
-| Commit date   | 2026-12-07 15:15:30 +0100 |
+| Last commit   | `86192c6` â€” resize |
+| Commit date   | 2026-12-07 15:19:56 +0100 |
 | Commit author | FrancescoKun |
 
 ### Recent Commits (last 10)
 
 ```
+86192c6 resize
 b171c81 navigator
 ee02eea Editor
 d4630a2 rewind
@@ -28,7 +29,6 @@ eb72a56 Carosello Ciclico
 176aec1 Sfondi Matita
 b022d8b Insert Wallpaper
 b032a10 Update index.html
-0501d74 resize 16 9
 ```
 
 ---
@@ -39,7 +39,7 @@ b032a10 Update index.html
 
 
 ### Unstaged changes
- 2 files changed, 26 insertions(+), 85 deletions(-)
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 ### Staged files
 ```
@@ -48,7 +48,6 @@ none
 
 ### Modified (unstaged) files
 ```
-.claude/HANDOVER.md
 index.html
 ```
 
@@ -68,7 +67,6 @@ api/index.js
 api/youtube.js
 b.length))
 index.html
-lis[i].offsetTop
 server.js
 {,
 ```
@@ -78,127 +76,39 @@ server.js
 ## Diff (unstaged vs HEAD)
 
 ```diff
-diff --git a/.claude/HANDOVER.md b/.claude/HANDOVER.md
-index 2807670..6ee45eb 100644
---- a/.claude/HANDOVER.md
-+++ b/.claude/HANDOVER.md
-@@ -1,6 +1,6 @@
- # Session Handover
+diff --git a/index.html b/index.html
+index c09c2a6..d9b98ef 100644
+--- a/index.html
++++ b/index.html
+@@ -162,7 +162,7 @@ section { position: relative; z-index: 1; }
+ #social { padding: 8rem 4rem 2rem; background: var(--black); }
  
--**Generated:** 2026-12-07T14:14:22Z
-+**Generated:** 2026-12-07T14:17:32Z
- **Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
- **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
+ /* SEZIONI A SCHERMO INTERO: almeno quanto la home, contenuto centrato; se Ã¨ di piÃ¹ la sezione si allunga */
+-#members, #academy, #guide, #videos, #social { min-height: 100vh; align-content: center; padding-top: 6rem; padding-bottom: 4rem; }
++#members, #academy, #guide, #videos { min-height: 100vh; align-content: center; padding-top: 6rem; padding-bottom: 4rem; }
  
-@@ -12,13 +12,14 @@
- |---------------|-------|
- | Branch        | `modifica` |
- | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
--| Last commit   | `ee02eea` â€” Editor |
--| Commit date   | 2026-12-07 15:10:07 +0100 |
-+| Last commit   | `b171c81` â€” navigator |
-+| Commit date   | 2026-12-07 15:15:30 +0100 |
- | Commit author | FrancescoKun |
- 
- ### Recent Commits (last 10)
- 
- ```
-+b171c81 navigator
- ee02eea Editor
- d4630a2 rewind
- a39abd3 Color Wallpaper
-@@ -28,7 +29,6 @@ eb72a56 Carosello Ciclico
- b022d8b Insert Wallpaper
- b032a10 Update index.html
- 0501d74 resize 16 9
--68bd89a Ripristina animazione di scorrimento dei top risultati
- ```
- 
- ---
-@@ -39,7 +39,7 @@ b032a10 Update index.html
- 
- 
- ### Unstaged changes
-- 1 file changed, 16 insertions(+), 10 deletions(-)
-+ 1 file changed, 3 insertions(+), 4 deletions(-)
- 
- ### Staged files
- ```
-@@ -78,102 +78,41 @@ server.js
- 
- ```diff
- diff --git a/index.html b/index.html
--index ce5a573..dab8551 100644
-+index dab8551..f7a1758 100644
- --- a/index.html
- +++ b/index.html
--@@ -97,9 +97,6 @@ nav {
-- .hero-sub { font-family: 'Orbitron', sans-serif; font-weight: 400; font-size: clamp(0.9rem, 2.5vw, 1.5rem); letter-spacing: 0.25em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 2.5rem; }
-- .hero-desc { font-size: 0.95rem; font-weight: 400; line-height: 1.8; color: var(--text-dim); max-width: 560px; margin: 0 auto 3rem; }
-- .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
---.hero-ornament { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; animation: bounce 2s ease-in-out infinite; }
---@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
---.hero-ornament span { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
-- /* -- HERO IMAGES (free-position) -- */
-- #hero-canvas { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, calc(100vh * 16 / 9)); height: min(100%, calc(100vw * 9 / 16)); pointer-events: none; z-index: 2; }
-- .hero-img-wrapper { position: absolute; cursor: default; user-select: none; touch-action: none; z-index: 10; pointer-events: none; }
--@@ -112,7 +109,6 @@ nav {
-- .hero-img-handle.layer-down { bottom: -8px; left: -8px; font-size: 13px; color: #000; line-height: 14px; text-align: center; cursor: pointer; }
-- .hero-img-wrapper.admin-active { outline: 1px dashed rgba(201,168,76,0.5); cursor: move; pointer-events: auto; }
-- .hero-img-wrapper.admin-active .hero-img-handle { display: block; }
---.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold-dim), transparent); }
-- section { position: relative; z-index: 1; }
-- .section-header { text-align: center; margin-bottom: 4rem; }
-- .section-tag { display: inline-block; font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
--@@ -163,7 +159,15 @@ section { position: relative; z-index: 1; }
-+@@ -159,7 +159,7 @@ section { position: relative; z-index: 1; }
-  
-  /* GUIDE & SOCIAL */
-  #guide  { padding: 8rem 4rem; background: var(--black2); }
---#social { padding: 8rem 4rem 2rem; background: var(--black); }
--+#social { padding: 8rem 4rem 5rem; background: var(--black); }
--+
--+/* FRECCE DI SEZIONE */
--+section > .section-arrow { position: absolute !important; z-index: 5 !important; left: 50%; bottom: 1.2rem; width: 44px; height: 44px; transform: translateX(-50%); }
--+.section-arrow::before { content: ''; position: absolute; top: 12px; left: 14px; width: 13px; height: 13px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); animation: arrow-bounce 1.6s ease-in-out infinite; }
--+.section-arrow.up::before { top: 18px; transform: rotate(-135deg); }
--+.section-arrow:hover::before { border-color: var(--gold-light); }
--+@keyframes arrow-bounce { 0%, 100% { margin-top: 0; } 50% { margin-top: 6px; } }
--+@media (prefers-reduced-motion: reduce) { .section-arrow::before { animation: none; } }
-+-#social { padding: 8rem 4rem 5rem; background: var(--black); }
-++#social { padding: 8rem 4rem 2rem; background: var(--black); }
-  
-- /* LATEST VIDEO */
-- #videos { padding: 8rem 4rem; background: var(--black); }
--@@ -455,7 +459,7 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
-+ /* FRECCE DI SEZIONE */
-+ section > .section-arrow { position: absolute !important; z-index: 5 !important; left: 50%; bottom: 1.2rem; width: 44px; height: 44px; transform: translateX(-50%); }
-+@@ -459,7 +459,7 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
-    #members, #academy, #guide, #videos, #social { padding: 5rem 1.2rem; }
-    .video-card { flex-basis: 85%; }
-    .video-arrow { display: none; }
---  #social { padding-bottom: 2rem; }
--+  #social { padding-bottom: 5rem; }
-+-  #social { padding-bottom: 5rem; }
-++  #social { padding-bottom: 2rem; }
-    .section-header { margin-bottom: 2.5rem; }
-    .guide-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .guide-card { height: 300px; }
--@@ -608,10 +612,7 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
--       <button class="btn-ghost btn-large" onclick="goTo('members')" data-i18n="cta_team">Scopri il Team</button>
--     </div>
--   </div>
---  <div class="hero-ornament">
---    <span data-i18n="scroll">Scorri</span>
---    <div class="scroll-line"></div>
---  </div>
--+  <a class="section-arrow" href="#members" aria-label="Next section"></a>
-- </section>
-- 
-- <!-- MEMBERS -->
--@@ -624,6 +625,7 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
--   </div>
-... [truncated â€” run: git diff HEAD for full diff]
+ /* FRECCE DI SEZIONE */
+ section > .section-arrow { position: absolute !important; z-index: 5 !important; left: 50%; bottom: 1.2rem; width: 44px; height: 44px; transform: translateX(-50%); }
+@@ -185,6 +185,19 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
+ .video-arrow { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border-bright); color: var(--gold); font-size: 1.4rem; cursor: pointer; }
+ .video-arrow:hover { background: var(--gold); color: var(--black); }
+ .video-fallback { margin: 0 auto; }
++
++/* Guide e Latest Video ingrandite su desktop, in proporzione allo schermo */
++@media (min-width: 1025px) and (min-height: 700px) {
++  #guide .guide-grid { --guide-w: clamp(240px, min(33vh, 20vw), 360px); grid-template-columns: repeat(auto-fit, var(--guide-w)); max-width: 1700px; }
++  #guide .guide-card { height: calc(var(--guide-w) * 1.83); }
++  #guide .guide-card-title { font-size: 1.3rem; }
++  #guide .btn-guide { font-size: 0.8rem; padding: 12px 20px; }
++  .video-carousel { max-width: min(100%, 150vh); }
++  .video-card { flex-basis: calc((100% - 1.5rem) / 2); }
++  .video-card-title { font-size: 1.1rem; margin: 1.2rem 1.4rem 0.6rem; }
++  .video-card-date { font-size: 0.85rem; margin: 0 1.4rem 1.4rem; }
++  .video-arrow { width: 52px; height: 52px; font-size: 1.8rem; }
++}
+ .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, 240px); justify-content: center; gap: 1.5rem; max-width: 1300px; margin: 2.5rem auto 0; }
+ .guide-card { position: relative; height: 440px; background-color: var(--surface); background-size: cover; background-position: center top; box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: all 0.3s; }
+ .guide-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.55) 100%); }
 ```
 
 ---
@@ -207,10 +117,6 @@ index 2807670..6ee45eb 100644
 
 *(Extracted from transcript â€” last 5 assistant responses)*
 
-- Sposto la matita in alto a sinistra, dove il pannello "Hero Editor" non arriva.
-- Ho spostato la matita in alto a sinistra di ogni sezione.
-
-Ho controllato a 1440 e 390 px: in tutte e cinque le sezioni la matita è cliccabile e non viene coperta. Nulla è ancora in commit.
 - Le frecce sono fatte e provate. Ogni sezione da Home a Latest Video ha in basso una freccia che porta alla successiva. Social & Contacts ha invece la freccia verso l'alto, che riporta alla Home.
 
 Nella Home la freccia sostituisce la scritta "Scorri" con la lineetta, che occupava lo stesso posto. Ho ...
@@ -222,6 +128,13 @@ Ho verificato a 1440 e 390 px che dalla freccia di Latest Video si torna in cima
 **Dove entra in una schermata** (provato in Edge headless)
 
 | Schermo | Risultato...
+- Latest Video è ingrandita, ma le schede delle Guide sono rimaste uguali: le loro regole originali vengono dopo le mie e le sovrascrivono. Correggo.
+- Ho sistemato entrambe le cose.
+
+**Social & Contacts** è tornata un normale piè di pagina, con l'altezza del suo contenuto e gli spazi di prima, senza frecce.
+
+**Guide e Latest Video** ora sono ingrandite in proporzione allo schermo:
+- **Guide:** schede da 240×440 a circa 356×652 su un monitor 1920×1...
 
 ---
 
