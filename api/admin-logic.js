@@ -824,6 +824,7 @@
     { id: 'members', label: 'Il Team' },
     { id: 'academy', label: 'Academy' },
     { id: 'guide', label: 'Guide' },
+    { id: 'videos', label: 'Latest Video' },
     { id: 'social', label: 'Social' }
   ];
   var bgState = null; // { bgs, id, cfg }

@@ -3,6 +3,7 @@ const { put, list, del } = require('@vercel/blob');
 const jwt = require('jsonwebtoken');
 const fs = require('fs');
 const path = require('path');
+const { latestVideos } = require('./youtube');
 
 const app = express();
 const cors = require('cors');
@@ -252,6 +253,8 @@ app.get(['/api/get-content', '/get-content'], async (req, res) => {
     res.json({});
   }
 });
+
+app.get(['/api/latest-videos', '/latest-videos'], latestVideos);
 
 // Endpoint per scaricare la logica Admin (PROTETTO)
 app.get(['/api/admin-logic', '/admin-logic'], authenticate, (req, res) => {
