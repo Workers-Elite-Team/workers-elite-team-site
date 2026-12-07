@@ -1091,7 +1091,12 @@ document.querySelectorAll('.video-arrow').forEach(function(btn) {
   btn.addEventListener('click', function() {
     const track = document.getElementById('video-track');
     const card = track.querySelector('.video-card');
-    if (card) track.scrollBy({ left: Number(btn.dataset.dir) * (card.offsetWidth + 24) });
+    if (!card) return;
+    const dir = Number(btn.dataset.dir);
+    const max = track.scrollWidth - track.clientWidth;
+    const atEdge = dir > 0 ? track.scrollLeft >= max - 2 : track.scrollLeft <= 2;
+    if (atEdge) track.scrollTo({ left: dir > 0 ? 0 : max });
+    else track.scrollBy({ left: dir * (card.offsetWidth + 24) });
   });
 });
 loadLatestVideos();
