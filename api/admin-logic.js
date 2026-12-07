@@ -824,166 +824,364 @@
     { id: 'members', label: 'Il Team' },
     { id: 'academy', label: 'Academy' },
     { id: 'guide', label: 'Guide' },
-    { id: 'videos', label: 'Latest Video' },
-    { id: 'social', label: 'Social' }
+    { id: 'videos', label: 'Social & Contacts' }
   ];
-  var bgState = null; // { bgs, id, cfg }
+  var BG_ASPECTS = [{ label: '16:9', v: 16 / 9 }, { label: '21:9', v: 21 / 9 }, { label: '4:3', v: 4 / 3 }];
+  // Anteprime in scala: 320px ≈ schermo desktop, 101px ≈ telefono
+  var BG_PREVIEWS = [{ label: 'Desktop', w: 320, h: 180 }, { label: 'Mobile', w: 101, h: 180 }];
+  var BG_SRC_MAX = 2400, BG_OUT_WIDTH = 1600, BG_OPACITY = 0.18;
+  var bgState = null; // { id, label, saved, file, orig, opacity }
 
-  function bgToken() { return localStorage.getItem('wet_admin_token'); }
+  function bgInjectStyles() {
+    if (document.getElementById('bgEditorStyles')) return;
+    var st = document.createElement('style');
+    st.id = 'bgEditorStyles';
+    st.textContent = [
+      '.bg-modal,.pe-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;color:var(--text)}',
+      '.bg-modal{z-index:10001}.pe-overlay{z-index:10002}',
+      '.bg-box,.pe-box{background:var(--surface);border:1px solid var(--border-bright);padding:1.2rem;max-height:100%;overflow-y:auto}',
+      '.bg-box{width:min(400px,100%);text-align:center}',
+      '.pe-box{width:min(960px,100%);display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.2rem}',
+      '.pe-title{font-family:Orbitron,sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}',
+      '.pe-btn{background:transparent;border:1px solid var(--border-bright);color:var(--text-dim);padding:0.4rem 0.8rem;cursor:pointer;font:inherit;font-size:0.8rem}',
+      '.pe-btn:hover,.pe-btn.active{border-color:var(--gold);color:var(--gold)}',
+      '.pe-btn.primary{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:700}',
+      '.pe-btn.danger{border-color:#b5214f;color:#ff9bb5}.pe-btn[hidden]{display:none}',
+      '.pe-main{min-width:0}.pe-aspects,.pe-controls,.pe-actions{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center}',
+      '.pe-aspects{margin-bottom:0.6rem}.pe-controls{margin-top:0.8rem}.pe-controls input[type=range]{flex:1;min-width:120px;accent-color:var(--gold)}',
+      '.pe-stage{display:block;max-width:100%;height:auto;cursor:grab;touch-action:none;border:1px solid var(--border-bright)}.pe-stage.grab{cursor:grabbing}',
+      '.pe-hint,.pe-previews figcaption{color:var(--text-muted);font-size:0.75rem;margin-top:0.4rem}',
+      '.pe-previews{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end}.pe-previews figure{margin:0}',
+      '.pe-previews canvas{display:block;border:1px solid var(--border);max-width:100%}',
+      '.pe-opacity{margin-top:1rem}.pe-opacity input{width:100%;accent-color:var(--gold)}',
+      '.pe-actions{grid-column:1/-1;justify-content:flex-end}.bg-box .pe-actions{justify-content:center;margin-top:1rem}',
+      '.bg-drop{cursor:pointer;padding:1rem;border:1px dashed var(--border)}.bg-drop.over{border-color:var(--gold);background:rgba(201,168,76,0.12)}',
+      '.bg-plus{background:none;border:0;color:var(--gold);font-size:2.4rem;line-height:1;cursor:pointer}',
+      '.bg-drop img{display:block;max-width:100%;max-height:150px;margin:0.6rem auto 0}.bg-drop img[hidden]{display:none}',
+      '.bg-status{font-size:0.75rem;color:var(--text-dim);min-height:1.2rem;margin:0.6rem 0}',
+      '@media (max-width:860px){.pe-box{grid-template-columns:1fr}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
 
-  function bgResizeToDataUrl(file) {
+  function bgClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function bgReadDataUrl(blob) {
     return new Promise(function(resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function() {
-        var max = 2400, k = Math.min(1, max / Math.max(img.width, img.height));
-        var c = document.createElement('canvas');
-        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        resolve(c.toDataURL('image/jpeg', 0.85));
-      };
-      img.onerror = function() { reject(new Error('Immagine non valida')); };
-      img.src = url;
+      var fr = new FileReader();
+      fr.onload = function() { resolve(fr.result); };
+      fr.onerror = function() { reject(new Error('Lettura file fallita')); };
+      fr.readAsDataURL(blob);
     });
   }
 
-  function bgPreviewApply() {
-    var cfg = bgState.cfg, pv = document.getElementById('bgPreviewLayer');
-    var pos = cfg.x + '% ' + cfg.y + '%';
-    pv.style.backgroundImage = cfg.src ? 'url("' + cfg.src + '")' : 'none';
-    pv.style.backgroundPosition = pos;
-    pv.style.transformOrigin = pos;
-    pv.style.transform = 'scale(' + cfg.zoom / 100 + ')';
-    pv.style.opacity = cfg.opacity;
-    document.getElementById('bgValX').textContent = Math.round(cfg.x) + '%';
-    document.getElementById('bgValY').textContent = Math.round(cfg.y) + '%';
-    document.getElementById('bgValZoom').textContent = Math.round(cfg.zoom) + '%';
-    document.getElementById('bgValOp').textContent = Math.round(cfg.opacity * 100) + '%';
-    // anteprima live sulla pagina reale
-    var live = Object.assign({}, bgState.bgs);
-    live[bgState.id] = cfg.src ? cfg : null;
-    window.applySectionBgs(live);
+  // Carica il file in un canvas, ridotto per restare leggero
+  function bgLoadSource(file) {
+    return bgReadDataUrl(file).then(function(url) {
+      return new Promise(function(resolve, reject) {
+        var img = new Image();
+        img.onload = function() {
+          var k = Math.min(1, BG_SRC_MAX / Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          resolve(c);
+        };
+        img.onerror = function() { reject(new Error('Immagine non valida')); };
+        img.src = url;
+      });
+    });
   }
 
-  function bgSelectSection(id) {
-    var c = bgState.bgs[id] || {};
-    bgState.id = id;
-    bgState.cfg = { src: c.src || '', x: c.x == null ? 50 : c.x, y: c.y == null ? 0 : c.y, zoom: c.zoom || 100, opacity: c.opacity == null ? 0.18 : c.opacity };
-    var sec = document.getElementById(id);
-    document.getElementById('bgPreview').style.aspectRatio = sec.offsetWidth + ' / ' + sec.offsetHeight;
-    document.getElementById('bgSecTitle').textContent = BG_SECTIONS.filter(function(x) { return x.id === id; })[0].label;
-    document.getElementById('bgRangeX').value = bgState.cfg.x;
-    document.getElementById('bgRangeY').value = bgState.cfg.y;
-    document.getElementById('bgRangeZoom').value = bgState.cfg.zoom;
-    document.getElementById('bgRangeOp').value = bgState.cfg.opacity;
-    document.getElementById('bgStatus').textContent = bgState.cfg.src ? '' : 'Nessuna foto personalizzata (sfondo predefinito).';
-    bgPreviewApply();
+  function bgRotated(c) {
+    var r = document.createElement('canvas'); r.width = c.height; r.height = c.width;
+    var g = r.getContext('2d'); g.translate(r.width, 0); g.rotate(Math.PI / 2); g.drawImage(c, 0, 0);
+    return r;
   }
 
-  function bgClose(revert) {
-    var m = document.getElementById('bgEditorModal');
-    if (m) m.style.display = 'none';
-    if (revert && bgState) window.applySectionBgs(bgState.bgs);
+  function bgClosestAspect(src) {
+    var a = src.width / src.height, best = 0;
+    BG_ASPECTS.forEach(function(x, i) { if (Math.abs(x.v - a) < Math.abs(BG_ASPECTS[best].v - a)) best = i; });
+    return best;
   }
 
-  async function bgSave(remove) {
-    var status = document.getElementById('bgStatus'), cfg = bgState.cfg;
-    status.textContent = 'Salvataggio...';
+  // Disegna l'anteprima come fa il sito: colore sezione, foto a tutta larghezza dall'alto
+  function bgPaintPreview(cv, crop, opacity) {
+    var g = cv.getContext('2d'), sec = document.getElementById(bgState.id);
+    var title = sec.querySelector('.section-title');
+    g.fillStyle = getComputedStyle(sec).backgroundColor;
+    g.fillRect(0, 0, cv.width, cv.height);
+    g.save();
+    g.globalAlpha = opacity;
+    g.filter = 'grayscale(30%)';
+    g.drawImage(crop, 0, 0, cv.width, cv.width * crop.height / crop.width);
+    g.restore();
+    g.fillStyle = '#e8e0d0'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 ' + Math.max(8, Math.round(cv.width * 0.045)) + 'px Orbitron, sans-serif';
+    g.fillText((title ? title.textContent : bgState.label).toUpperCase(), cv.width / 2, cv.height * 0.18);
+  }
+
+  function bgEditorMarkup(opacity) {
+    var b = function(a, label, cls) { return '<button type="button" class="pe-btn ' + (cls || '') + '" data-a="' + a + '">' + label + '</button>'; };
+    return '<div class="pe-box"><div class="pe-main"><div class="pe-aspects">' +
+      BG_ASPECTS.map(function(a, i) { return '<button type="button" class="pe-btn" data-asp="' + i + '">' + a.label + '</button>'; }).join('') +
+      '</div><canvas class="pe-stage"></canvas><div class="pe-controls">' + b('out', '−') +
+      '<input class="pe-zoom" type="range" min="0" max="1000" value="0">' + b('in', '+') + b('rot', '⟳ Ruota') + b('reset', 'Riempi') +
+      '</div><div class="pe-hint">Trascina per spostare · rotella o pizzico per ingrandire</div></div>' +
+      '<div><div class="pe-title">Anteprima nel sito</div><div class="pe-previews">' +
+      BG_PREVIEWS.map(function(p) { return '<figure><canvas width="' + p.w + '" height="' + p.h + '"></canvas><figcaption>' + p.label + '</figcaption></figure>'; }).join('') +
+      '</div><div class="pe-opacity"><div class="pe-title">Opacità <span></span></div>' +
+      '<input type="range" min="0.05" max="1" step="0.01" value="' + opacity + '"></div></div>' +
+      '<div class="pe-actions">' + b('cancel', 'Annulla') + b('ok', 'Applica', 'primary') + '</div></div>';
+  }
+
+  // Stato del ritaglio: posizione e scala della foto dentro il riquadro
+  function bgCropper(src, el) {
+    var stage = el.querySelector('.pe-stage'), g = stage.getContext('2d');
+    var zoom = el.querySelector('.pe-zoom'), opacity = el.querySelector('.pe-opacity input');
+    var crop = document.createElement('canvas'), fw = 0, fh = 0, s = 1, x = 0, y = 0, minS = 1, maxS = 4;
+    function paint() {
+      g.clearRect(0, 0, fw, fh);
+      g.drawImage(src, x, y, src.width * s, src.height * s);
+      var k = crop.width / fw;
+      crop.getContext('2d').drawImage(src, x * k, y * k, src.width * s * k, src.height * s * k);
+      el.querySelectorAll('.pe-previews canvas').forEach(function(cv) { bgPaintPreview(cv, crop, +opacity.value); });
+      el.querySelector('.pe-opacity span').textContent = Math.round(opacity.value * 100) + '%';
+    }
+    function fix() {
+      s = bgClamp(s, minS, maxS);
+      x = bgClamp(x, fw - src.width * s, 0);
+      y = bgClamp(y, fh - src.height * s, 0);
+      zoom.value = Math.round((s - minS) / (maxS - minS) * 1000);
+      paint();
+    }
+    function reset() {
+      minS = Math.max(fw / src.width, fh / src.height); maxS = minS * 4; s = minS;
+      x = (fw - src.width * s) / 2; y = (fh - src.height * s) / 2;
+      fix();
+    }
+    function zoomAt(ns, cx, cy) {
+      ns = bgClamp(ns, minS, maxS);
+      x = cx - (cx - x) * (ns / s); y = cy - (cy - y) * (ns / s); s = ns;
+      fix();
+    }
+    function setAspect(i) {
+      var a = BG_ASPECTS[i].v;
+      fw = Math.round(Math.min(560, 400 * a)); fh = Math.round(fw / a);
+      stage.width = fw; stage.height = fh;
+      crop.width = 640; crop.height = Math.round(640 / a);
+      el.querySelectorAll('[data-asp]').forEach(function(btn, j) { btn.classList.toggle('active', j === i); });
+      reset();
+    }
+    return {
+      stage: stage, opacity: opacity, paint: paint, setAspect: setAspect, reset: reset,
+      move: function(dx, dy) { x += dx; y += dy; fix(); },
+      zoomBy: function(f, cx, cy) { zoomAt(s * f, cx == null ? fw / 2 : cx, cy == null ? fh / 2 : cy); },
+      zoomRange: function(v) { zoomAt(minS + v / 1000 * (maxS - minS), fw / 2, fh / 2); },
+      rotate: function() { src = bgRotated(src); reset(); },
+      point: function(e) {
+        var r = stage.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * fw / r.width, y: (e.clientY - r.top) * fh / r.height };
+      },
+      export: function() {
+        var k = BG_OUT_WIDTH / fw, out = document.createElement('canvas');
+        out.width = BG_OUT_WIDTH; out.height = Math.round(fh * k);
+        out.getContext('2d').drawImage(src, x * k, y * k, src.width * s * k, src.height * s * k);
+        return out.toDataURL('image/jpeg', 0.85);
+      }
+    };
+  }
+
+  // Trascinamento, pizzico e rotella sul riquadro
+  function bgBindGestures(cr) {
+    var ptrs = {}, last = null, stage = cr.stage;
+    stage.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      var p = cr.point(e); cr.zoomBy(Math.exp(-e.deltaY * 0.0015), p.x, p.y);
+    }, { passive: false });
+    stage.addEventListener('pointerdown', function(e) {
+      stage.setPointerCapture(e.pointerId); ptrs[e.pointerId] = cr.point(e); last = null; stage.classList.add('grab');
+    });
+    stage.addEventListener('pointermove', function(e) {
+      if (!ptrs[e.pointerId]) return;
+      var p = cr.point(e), prev = ptrs[e.pointerId], ids = Object.keys(ptrs);
+      ptrs[e.pointerId] = p;
+      if (ids.length === 1) return cr.move(p.x - prev.x, p.y - prev.y);
+      var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (last) { cr.move(m.x - last.m.x, m.y - last.m.y); cr.zoomBy(d / last.d, m.x, m.y); }
+      last = { d: d, m: m };
+    });
+    var up = function(e) { delete ptrs[e.pointerId]; last = null; if (!Object.keys(ptrs).length) stage.classList.remove('grab'); };
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+  }
+
+  // Ritorna { dataUrl, opacity } oppure null se annullato
+  function bgPhotoEditor(file, opacity) {
+    return bgLoadSource(file).then(function(src) {
+      return new Promise(function(resolve) {
+        var el = document.createElement('div');
+        el.className = 'pe-overlay';
+        el.innerHTML = bgEditorMarkup(opacity);
+        document.body.appendChild(el);
+        var cr = bgCropper(src, el);
+        var done = function(result) { document.removeEventListener('keydown', onEsc, true); el.remove(); resolve(result); };
+        var onEsc = function(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(null); } };
+        var actions = {
+          'in': function() { cr.zoomBy(1.15); }, out: function() { cr.zoomBy(1 / 1.15); },
+          rot: cr.rotate, reset: cr.reset, cancel: function() { done(null); },
+          ok: function() { done({ dataUrl: cr.export(), opacity: +cr.opacity.value }); }
+        };
+        el.addEventListener('click', function(e) {
+          var b = e.target.closest('button'); if (!b) return;
+          if (b.dataset.asp != null) cr.setAspect(+b.dataset.asp); else actions[b.dataset.a]();
+        });
+        el.querySelector('.pe-zoom').addEventListener('input', function(e) { cr.zoomRange(+e.target.value); });
+        cr.opacity.addEventListener('input', cr.paint);
+        bgBindGestures(cr);
+        document.addEventListener('keydown', onEsc, true);
+        cr.setAspect(bgClosestAspect(src));
+      });
+    });
+  }
+
+  function bgStatus(text) { var el = document.querySelector('.bg-status'); if (el) el.textContent = text; }
+
+  function bgClose() { var m = document.getElementById('bgEditorModal'); if (m) m.remove(); }
+
+  async function bgEdit(file) {
     try {
-      var existing = await fetchContent();
-      existing.sectionBgs = existing.sectionBgs || {};
-      if (remove || !cfg.src) delete existing.sectionBgs[bgState.id];
-      else existing.sectionBgs[bgState.id] = { src: cfg.src, x: cfg.x, y: cfg.y, zoom: cfg.zoom, opacity: cfg.opacity };
-      var res = await postContent(existing);
-      if (!res.ok) { var e = await res.json().catch(function() { return {}; }); status.textContent = 'Errore: ' + (e.error || res.status); return; }
-      bgState.bgs = existing.sectionBgs;
-      try { localStorage.setItem('wet_content_v1', JSON.stringify(existing)); } catch (err) {}
-      window._cachedContent = existing;
-      window.applySectionBgs(existing.sectionBgs);
-      if (remove) { bgSelectSection(bgState.id); status.textContent = 'Ripristinato lo sfondo predefinito.'; }
-      else status.textContent = 'Salvato.';
-    } catch (err) { status.textContent = 'Errore salvataggio: ' + err.message; }
+      var result = await bgPhotoEditor(file, bgState.opacity);
+      if (!result) return;
+      bgState.orig = file; bgState.dataUrl = result.dataUrl; bgState.opacity = result.opacity;
+      var img = document.querySelector('.bg-drop img');
+      img.src = result.dataUrl; img.hidden = false;
+      document.querySelector('[data-bg="adjust"]').hidden = false;
+      bgStatus('Premi Salva per pubblicare lo sfondo.');
+    } catch (err) { bgStatus('Errore: ' + err.message); }
+  }
+
+  function bgPick(file) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return bgStatus('Formato non supportato (usa JPG, PNG o WebP).');
+    bgEdit(file);
+  }
+
+  // Riapre l'editor sulla foto scelta o su quella già salvata
+  async function bgAdjust() {
+    if (bgState.orig) return bgEdit(bgState.orig);
+    try {
+      var res = await fetch(bgState.saved.src);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      bgEdit(await res.blob());
+    } catch (err) { bgStatus('Impossibile aprire la foto attuale: ' + err.message); }
+  }
+
+  // Niente {} di ripiego: salvare su un contenuto vuoto cancellerebbe tutto il resto
+  async function bgReadContent() {
+    var res = await fetch('/api/get-content?t=' + Date.now());
+    if (!res.ok) throw new Error('lettura contenuti HTTP ' + res.status);
+    return res.json();
+  }
+
+  function bgAuthHeaders() {
+    return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('wet_admin_token') };
+  }
+
+  async function bgDeleteFile(url) {
+    if (!/^https:/.test(url || '')) return;
+    var res = await fetch('/api/delete-blob', { method: 'DELETE', headers: bgAuthHeaders(), body: JSON.stringify({ url: url }) });
+    if (!res.ok) console.warn('Vecchio sfondo non eliminato: HTTP ' + res.status);
+  }
+
+  async function bgPublish(entry) {
+    var content = await bgReadContent();
+    content.sectionBgs = content.sectionBgs || {};
+    if (entry) content.sectionBgs[bgState.id] = entry;
+    else delete content.sectionBgs[bgState.id];
+    var res = await postContent(content);
+    if (!res.ok) throw new Error('salvataggio HTTP ' + res.status);
+    try { localStorage.setItem('wet_content_v1', JSON.stringify(content)); } catch (err) { console.warn(err); }
+    window._cachedContent = content;
+    window.applySectionBgs(content.sectionBgs);
+  }
+
+  async function bgUpload() {
+    var res = await fetch('/api/save-section-bg', {
+      method: 'POST', headers: bgAuthHeaders(), body: JSON.stringify({ sectionId: bgState.id, dataUrl: bgState.dataUrl })
+    });
+    var data = await res.json().catch(function() { return {}; });
+    if (!data.url) throw new Error('upload: ' + (data.error || res.status));
+    return data.url;
+  }
+
+  async function bgSave(button, remove) {
+    if (!remove && !bgState.dataUrl) return bgStatus('Scegli prima un\'immagine.');
+    if (remove && !confirm('Eliminare lo sfondo di questa sezione?')) return;
+    button.disabled = true;
+    bgStatus(remove ? 'Eliminazione...' : 'Salvataggio...');
+    var old = bgState.saved && bgState.saved.src;
+    try {
+      await bgPublish(remove ? null : { src: await bgUpload(), opacity: bgState.opacity });
+      bgClose();
+      showToast(remove ? 'Sfondo eliminato' : 'Sfondo salvato');
+      bgDeleteFile(old).catch(function(err) { console.warn('Vecchio sfondo non eliminato:', err); });
+    } catch (err) {
+      button.disabled = false;
+      bgStatus('Errore ' + err.message);
+    }
+  }
+
+  function bgModalMarkup() {
+    var saved = bgState.saved;
+    return '<div class="bg-box"><div class="pe-title">Sfondo: ' + bgState.label + '</div>' +
+      '<div class="bg-drop"><button type="button" class="bg-plus" aria-label="Scegli immagine">+</button>' +
+      '<div class="pe-hint">Trascina qui un\'immagine o clicca</div><img alt=""' + (saved ? '' : ' hidden') + '></div>' +
+      '<input type="file" accept="image/png,image/jpeg,image/webp" hidden>' +
+      '<button type="button" class="pe-btn" data-bg="adjust" style="margin-top:0.8rem"' + (saved ? '' : ' hidden') + '>✎ Regola inquadratura</button>' +
+      '<div class="bg-status"></div><div class="pe-actions">' +
+      (saved ? '<button type="button" class="pe-btn danger" data-bg="delete">Elimina sfondo</button>' : '') +
+      '<button type="button" class="pe-btn" data-bg="cancel">Annulla</button>' +
+      '<button type="button" class="pe-btn primary" data-bg="save">Salva</button></div></div>';
+  }
+
+  function bgBindModal(modal) {
+    var drop = modal.querySelector('.bg-drop'), input = modal.querySelector('input[type=file]');
+    var actions = {
+      adjust: bgAdjust, cancel: bgClose,
+      save: function(b) { bgSave(b, false); }, 'delete': function(b) { bgSave(b, true); }
+    };
+    modal.addEventListener('click', function(e) {
+      var b = e.target.closest('[data-bg]'); if (b) actions[b.dataset.bg](b);
+    });
+    drop.addEventListener('click', function() { input.click(); });
+    input.addEventListener('change', function() { var f = input.files[0]; input.value = ''; bgPick(f); });
+    ['dragenter', 'dragover'].forEach(function(ev) { drop.addEventListener(ev, function(e) { e.preventDefault(); drop.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function(ev) { drop.addEventListener(ev, function(e) { e.preventDefault(); drop.classList.remove('over'); }); });
+    drop.addEventListener('drop', function(e) { bgPick(e.dataTransfer.files[0]); });
   }
 
   window.openSectionBgEditor = async function(sectionId) {
-    var content = await fetchContent();
-    bgState = { bgs: content.sectionBgs || {}, id: null, cfg: null };
-    var modal = document.getElementById('bgEditorModal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'bgEditorModal';
-      modal.style.cssText = 'position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;font-family:inherit;color:var(--text)';
-      var lab = 'font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;margin:0.9rem 0 0.3rem';
-      var btn = 'flex:1;padding:10px;border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;';
-      modal.innerHTML =
-        '<div style="background:var(--surface);border:1px solid var(--border-bright);padding:1.5rem;width:min(94vw,860px);max-height:92vh;overflow-y:auto">' +
-          '<div style="font-family:Orbitron,sans-serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Sfondo — <span id="bgSecTitle"></span></div>' +
-          '<div id="bgPreview" style="position:relative;overflow:hidden;background:var(--black);border:1px solid var(--border);cursor:grab;touch-action:none;width:100%;max-height:50vh;margin:0 auto">' +
-            '<div id="bgPreviewLayer" style="position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;pointer-events:none"></div>' +
-            '<div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(201,168,76,0.4);display:flex;align-items:flex-start;justify-content:center;padding:6% 8%"><div style="width:100%;height:60%;border:1px dashed rgba(201,168,76,0.35);display:flex;align-items:center;justify-content:center;font-size:0.6rem;letter-spacing:0.2em;color:rgba(201,168,76,0.6);text-transform:uppercase">area contenuti</div></div>' +
-          '</div>' +
-          '<div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.4rem">Trascina l\'anteprima per spostare la foto. La pagina dietro si aggiorna in tempo reale.</div>' +
-          '<div style="' + lab + '"><span>Posizione X</span><span id="bgValX"></span></div><input id="bgRangeX" type="range" min="0" max="100" step="0.5" style="width:100%">' +
-          '<div style="' + lab + '"><span>Posizione Y</span><span id="bgValY"></span></div><input id="bgRangeY" type="range" min="0" max="100" step="0.5" style="width:100%">' +
-          '<div style="' + lab + '"><span>Zoom</span><span id="bgValZoom"></span></div><input id="bgRangeZoom" type="range" min="100" max="300" step="1" style="width:100%">' +
-          '<div style="' + lab + '"><span>Opacità</span><span id="bgValOp"></span></div><input id="bgRangeOp" type="range" min="0.05" max="1" step="0.01" style="width:100%">' +
-          '<input id="bgFile" type="file" accept="image/*" style="display:none">' +
-          '<div id="bgStatus" style="font-size:0.75rem;color:var(--text-dim);min-height:1.2rem;margin:1rem 0 0.6rem"></div>' +
-          '<div style="display:flex;gap:0.6rem;flex-wrap:wrap">' +
-            '<button id="bgBtnUpload" style="' + btn + '">Carica foto</button>' +
-            '<button id="bgBtnReset" style="' + btn + '">Ripristina predefinito</button>' +
-            '<button id="bgBtnCancel" style="' + btn + '">Chiudi</button>' +
-            '<button id="bgBtnSave" style="flex:1;padding:10px;background:var(--gold);color:var(--black);border:none;cursor:pointer;font-weight:bold">Salva</button>' +
-          '</div>' +
-        '</div>';
-      document.body.appendChild(modal);
-
-      var bind = function(rid, key) {
-        document.getElementById(rid).addEventListener('input', function(e) { bgState.cfg[key] = parseFloat(e.target.value); bgPreviewApply(); });
-      };
-      bind('bgRangeX', 'x'); bind('bgRangeY', 'y'); bind('bgRangeZoom', 'zoom'); bind('bgRangeOp', 'opacity');
-      document.getElementById('bgBtnUpload').onclick = function() { document.getElementById('bgFile').click(); };
-      document.getElementById('bgBtnCancel').onclick = function() { bgClose(true); };
-      document.getElementById('bgBtnReset').onclick = function() { bgSave(true); };
-      document.getElementById('bgBtnSave').onclick = function() { bgSave(false); };
-      document.getElementById('bgFile').addEventListener('change', async function(e) {
-        var f = e.target.files[0], status = document.getElementById('bgStatus');
-        if (!f) return;
-        status.textContent = 'Caricamento foto...';
-        try {
-          var dataUrl = await bgResizeToDataUrl(f);
-          var res = await fetch('/api/save-section-bg', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + bgToken() },
-            body: JSON.stringify({ sectionId: bgState.id, dataUrl: dataUrl })
-          });
-          var data = await res.json();
-          if (!data.url) { status.textContent = 'Errore upload: ' + (data.error || res.status); return; }
-          bgState.cfg.src = data.url;
-          status.textContent = 'Foto caricata: regola la posizione e premi Salva.';
-          bgPreviewApply();
-        } catch (err) { status.textContent = 'Errore upload: ' + err.message; }
-        e.target.value = '';
-      });
-      // trascinamento nell'anteprima
-      var pv = document.getElementById('bgPreview'), drag = null;
-      pv.addEventListener('pointerdown', function(e) { drag = { px: e.clientX, py: e.clientY, x: bgState.cfg.x, y: bgState.cfg.y }; pv.setPointerCapture(e.pointerId); pv.style.cursor = 'grabbing'; });
-      pv.addEventListener('pointermove', function(e) {
-        if (!drag) return;
-        var r = pv.getBoundingClientRect();
-        bgState.cfg.x = Math.max(0, Math.min(100, drag.x - (e.clientX - drag.px) / r.width * 100));
-        bgState.cfg.y = Math.max(0, Math.min(100, drag.y - (e.clientY - drag.py) / r.height * 100));
-        document.getElementById('bgRangeX').value = bgState.cfg.x;
-        document.getElementById('bgRangeY').value = bgState.cfg.y;
-        bgPreviewApply();
-      });
-      var end = function() { drag = null; pv.style.cursor = 'grab'; };
-      pv.addEventListener('pointerup', end);
-      pv.addEventListener('pointercancel', end);
-    }
-    modal.style.display = 'flex';
-    bgSelectSection(sectionId);
+    var content;
+    try { content = await bgReadContent(); }
+    catch (err) { return showToast('Errore: ' + err.message); }
+    var saved = (content.sectionBgs || {})[sectionId];
+    bgState = {
+      id: sectionId,
+      label: BG_SECTIONS.filter(function(x) { return x.id === sectionId; })[0].label,
+      saved: saved && saved.src ? saved : null,
+      opacity: saved && saved.opacity != null ? saved.opacity : BG_OPACITY,
+      orig: null, dataUrl: null
+    };
+    bgInjectStyles();
+    bgClose();
+    var modal = document.createElement('div');
+    modal.id = 'bgEditorModal';
+    modal.className = 'bg-modal';
+    modal.innerHTML = bgModalMarkup();
+    if (bgState.saved) modal.querySelector('.bg-drop img').src = bgState.saved.src;
+    document.body.appendChild(modal);
+    bgBindModal(modal);
   };
 
   function injectSectionBgButton() {
@@ -995,7 +1193,7 @@
       b.title = 'Modifica sfondo: ' + sec.label;
       b.textContent = '✎';
       b.onclick = function() { window.openSectionBgEditor(sec.id); };
-      b.style.cssText = 'position:absolute;top:88px;right:20px;z-index:50;width:38px;height:38px;border-radius:50%;font-size:1.1rem;line-height:1;background:var(--gold);color:var(--black);border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.6)';
+      b.style.cssText = 'position:absolute;top:88px;left:20px;z-index:50;width:38px;height:38px;border-radius:50%;font-size:1.1rem;line-height:1;background:var(--gold);color:var(--black);border:none;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.6)';
       el.appendChild(b);
     });
   }
