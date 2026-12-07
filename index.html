@@ -188,10 +188,14 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
 #videos .section-header { margin-bottom: 0; }
 #videos .social-links { margin: 0 auto 2.5rem; }
 
+/* Guide su una riga sola: le schede si stringono (fino a 170px) prima di andare a capo */
+@media (min-width: 769px) {
+  #guide .guide-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
+  #guide .guide-card { flex: 1 1 170px; max-width: 260px; height: auto; aspect-ratio: 260 / 476; }
+}
+
 /* Guide e Latest Video ingrandite su desktop, in proporzione allo schermo */
 @media (min-width: 1025px) and (min-height: 700px) {
-  #guide .guide-grid { grid-template-columns: repeat(auto-fit, 260px); }
-  #guide .guide-card { height: 476px; }
   /* Social: contenuto un po' più in alto del centro */
   #videos { padding-top: 5rem; padding-bottom: calc(4rem + max(0px, 100vh - 850px) * 0.8); }
   .video-carousel { max-width: min(100%, 1560px); }

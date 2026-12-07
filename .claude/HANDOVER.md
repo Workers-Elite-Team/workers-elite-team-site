@@ -1,6 +1,6 @@
 # Session Handover
 
-**Generated:** 2026-12-07T14:32:53Z
+**Generated:** 2026-12-07T14:34:57Z
 **Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
 **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
 
@@ -12,13 +12,14 @@
 |---------------|-------|
 | Branch        | `modifica` |
 | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
-| Last commit   | `1e11382` â€” Restyle Contacts |
-| Commit date   | 2026-12-07 15:30:04 +0100 |
+| Last commit   | `dcc73eb` â€” Resize #2 |
+| Commit date   | 2026-12-07 15:33:03 +0100 |
 | Commit author | FrancescoKun |
 
 ### Recent Commits (last 10)
 
 ```
+dcc73eb Resize #2
 1e11382 Restyle Contacts
 6d1411a restyle
 86192c6 resize
@@ -28,7 +29,6 @@ d4630a2 rewind
 a39abd3 Color Wallpaper
 eb72a56 Carosello Ciclico
 54f8e84 Carosello Latest Video
-176aec1 Sfondi Matita
 ```
 
 ---
@@ -39,7 +39,7 @@ eb72a56 Carosello Ciclico
 
 
 ### Unstaged changes
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 ### Staged files
 ```
@@ -77,24 +77,26 @@ server.js
 
 ```diff
 diff --git a/index.html b/index.html
-index 00d0d1a..0918a81 100644
+index 0918a81..1c7af82 100644
 --- a/index.html
 +++ b/index.html
-@@ -190,10 +190,10 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
+@@ -188,10 +188,14 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
+ #videos .section-header { margin-bottom: 0; }
+ #videos .social-links { margin: 0 auto 2.5rem; }
  
++/* Guide su una riga sola: le schede si stringono (fino a 170px) prima di andare a capo */
++@media (min-width: 769px) {
++  #guide .guide-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
++  #guide .guide-card { flex: 1 1 170px; max-width: 260px; height: auto; aspect-ratio: 260 / 476; }
++}
++
  /* Guide e Latest Video ingrandite su desktop, in proporzione allo schermo */
  @media (min-width: 1025px) and (min-height: 700px) {
--  #guide .guide-grid { --guide-w: clamp(240px, min(28vh, 18vw), 300px); grid-template-columns: repeat(auto-fit, var(--guide-w)); }
--  #guide .guide-card { height: calc(var(--guide-w) * 1.83); }
--  #guide .guide-card-title { font-size: 1.1rem; }
--  #guide .btn-guide { font-size: 0.7rem; padding: 10px 18px; }
-+  #guide .guide-grid { grid-template-columns: repeat(auto-fit, 260px); }
-+  #guide .guide-card { height: 476px; }
-+  /* Social: contenuto un po' piÃ¹ in alto del centro */
-+  #videos { padding-top: 5rem; padding-bottom: calc(4rem + max(0px, 100vh - 850px) * 0.8); }
+-  #guide .guide-grid { grid-template-columns: repeat(auto-fit, 260px); }
+-  #guide .guide-card { height: 476px; }
+   /* Social: contenuto un po' piÃ¹ in alto del centro */
+   #videos { padding-top: 5rem; padding-bottom: calc(4rem + max(0px, 100vh - 850px) * 0.8); }
    .video-carousel { max-width: min(100%, 1560px); }
-   .video-card-title { font-size: 0.95rem; }
-   .video-card-date { font-size: 0.75rem; }
 ```
 
 ---
@@ -103,11 +105,6 @@ index 00d0d1a..0918a81 100644
 
 *(Extracted from transcript â€” last 5 assistant responses)*
 
-- Ora ogni sezione è alta almeno quanto la Home, con il contenuto centrato: scorrendo con le frecce si vede una schermata per volta. Ho ridotto un po' il margine sopra e sotto per far stare più contenuto in uno schermo.
-
-**Dove entra in una schermata** (provato in Edge headless)
-
-| Schermo | Risultato...
 - Latest Video è ingrandita, ma le schede delle Guide sono rimaste uguali: le loro regole originali vengono dopo le mie e le sovrascrivono. Correggo.
 - Ho sistemato entrambe le cose.
 
@@ -127,6 +124,15 @@ index 00d0d1a..0918a81 100644
 
 - **Guide:** le schede ora sono 260×476, solo poco più grandi delle originali (240×440). Titoli e pulsanti sono tornati alla dimensione di prima.
 - **Social:** il blocco con "Follow Us", titolo, loghi e video è salito di circa 85 px su uno schermo 1920×1080. Sale tut...
+- Ora le guide stanno su una riga finché c'è spazio: le schede si stringono prima di andare a capo.
+
+| Larghezza schermo | Guide su una riga |
+|---|---|
+| 1920 px | fino a 8 |
+| 1440 px | fino a 6 |
+| 900 px | fino a 4 |
+
+Con le 4 guide attuali stanno su una riga in tutti e tre i casi. Oltre i limiti ...
 
 ---
 
