@@ -159,7 +159,10 @@ section { position: relative; z-index: 1; }
 
 /* GUIDE & SOCIAL */
 #guide  { padding: 8rem 4rem; background: var(--black2); }
-#social { padding: 8rem 4rem 5rem; background: var(--black); }
+#social { padding: 8rem 4rem 2rem; background: var(--black); }
+
+/* SEZIONI A SCHERMO INTERO: almeno quanto la home, contenuto centrato; se è di più la sezione si allunga */
+#members, #academy, #guide, #videos, #social { min-height: 100vh; align-content: center; padding-top: 6rem; padding-bottom: 4rem; }
 
 /* FRECCE DI SEZIONE */
 section > .section-arrow { position: absolute !important; z-index: 5 !important; left: 50%; bottom: 1.2rem; width: 44px; height: 44px; transform: translateX(-50%); }
@@ -459,7 +462,7 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
   #members, #academy, #guide, #videos, #social { padding: 5rem 1.2rem; }
   .video-card { flex-basis: 85%; }
   .video-arrow { display: none; }
-  #social { padding-bottom: 5rem; }
+  #social { padding-bottom: 2rem; }
   .section-header { margin-bottom: 2.5rem; }
   .guide-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .guide-card { height: 300px; }
@@ -710,7 +713,7 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
     <div class="video-track" id="video-track"></div>
     <button type="button" class="video-arrow" data-dir="1" aria-label="Next video">&#8250;</button>
   </div>
-  <a class="section-arrow" href="#social" aria-label="Next section"></a>
+  <a class="section-arrow up" href="#home" aria-label="Back to top"></a>
 </section>
 
 <!-- SOCIAL -->
@@ -744,7 +747,6 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
     <a href="mailto:sgottigabriele@gmail.com" class="email-link">sgottigabriele@gmail.com</a>
   </div>
   <p class="footer-credit" data-i18n="made_by">Made by Francesco Kun</p>
-  <a class="section-arrow up" href="#home" aria-label="Back to top"></a>
 </section>
 
 <!-- CROP EDITOR MODAL -->
