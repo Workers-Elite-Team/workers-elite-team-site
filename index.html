@@ -97,6 +97,15 @@ nav {
 .hero-sub { font-family: 'Orbitron', sans-serif; font-weight: 400; font-size: clamp(0.9rem, 2.5vw, 1.5rem); letter-spacing: 0.25em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 2.5rem; }
 .hero-desc { font-size: 0.95rem; font-weight: 400; line-height: 1.8; color: var(--text-dim); max-width: 560px; margin: 0 auto 3rem; }
 .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+/* Con le foto visibili (>1024px) il testo resta nel corridoio libero tra i giocatori:
+   si misura sulla larghezza di #hero-canvas, non sulla finestra */
+@media (min-width: 1025px) {
+  #home { --hero-w: min(100vw, 177.78vh); }
+  .hero-title { font-size: min(6rem, calc(var(--hero-w) * 0.047)); }
+  .hero-desc { max-width: min(560px, calc(var(--hero-w) * 0.29)); font-size: clamp(0.82rem, calc(var(--hero-w) * 0.0079), 0.95rem); }
+  .hero-cta { max-width: calc(var(--hero-w) * 0.31); margin: 0 auto; }
+  .hero-cta .btn-large { min-width: min(100%, 17rem); }
+}
 /* -- HERO IMAGES (free-position) -- */
 #hero-canvas { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, calc(100vh * 16 / 9)); height: min(100%, calc(100vw * 9 / 16)); pointer-events: none; z-index: 2; }
 .hero-img-wrapper { position: absolute; cursor: default; user-select: none; touch-action: none; z-index: 10; pointer-events: none; }
@@ -363,6 +372,12 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
 }
 
 .member-card.expanded .member-expand-hint { color: var(--gold-dim); }
+/* comandi da tastiera della card: veri <button>, aspetto invariato */
+button.member-expand-hint, button.tops-arrow { width: 100%; background: none; border: 0; font-family: inherit; line-height: inherit; cursor: pointer; }
+button.member-expand-hint { padding: 0; }
+.member-card button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.member-card:focus-within { border-color: var(--border-bright); }
+.member-card:not(.expanded) .member-panel { visibility: hidden; }
 
 /* AVATAR (collapsed state) */
 .member-avatar {
@@ -437,6 +452,8 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
 /* MODAL */
 .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .modal-overlay.open { opacity: 1; pointer-events: all; }
+/* chiusa = fuori dal Tab e dagli screen reader; la dissolvenza in uscita resta */
+.modal-overlay:not(.open) { visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
 .modal { background: var(--surface); border: 1px solid var(--border-bright); padding: 3rem; max-width: 540px; width: 100%; position: relative; transform: translateY(20px); transition: transform 0.3s; max-height: 92vh; overflow-y: auto; }
 .modal-overlay.open .modal { transform: translateY(0); }
 .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 1.2rem; transition: color 0.2s; }
@@ -703,9 +720,9 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
 
 <!-- CONTACT MODAL -->
 <div class="modal-overlay" id="contactModal" onclick="if(event.target===this)closeContactModal()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeContactModal()">✕</button>
-    <div style="font-family:'Orbitron',sans-serif;font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem" data-i18n="contact_title">Contattaci</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button class="modal-close" aria-label="Close" onclick="closeContactModal()">✕</button>
+    <div id="contactTitle" style="font-family:'Orbitron',sans-serif;font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem" data-i18n="contact_title">Contattaci</div>
     <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.7" data-i18n="contact_sub">Per iscriverti, raggiungici su:</p>
     <div class="contact-modal-body">
       <a class="contact-modal-link" href="https://www.instagram.com/workers_elite_team?igsh=a3Q1bHU5Z3dyZ2F3" target="_blank" rel="noopener">
@@ -1228,7 +1245,7 @@ function renderMemberGrid(gridId, list, isFounder) {
           ${avatarInner}
         </div>
         <div class="member-role">${m.role}</div>
-        <div class="member-name">${m.name}</div>
+        <div class="member-name" id="name-${m.id}">${m.name}</div>
         ${m.tops.length > 0 ? `<div class="member-top-preview">${m.tops[0]}</div>` : ''}
       </div>
 
@@ -1252,12 +1269,12 @@ function renderMemberGrid(gridId, list, isFounder) {
             <ul class="member-tops${m.tops.length > 4 ? ' has-overflow' : ''}" id="tops-${m.id}">
               ${m.tops.map(t => `<li>${t}</li>`).join('')}
             </ul>
-            <div class="tops-arrow${m.tops.length > 4 ? ' visible' : ''}" id="tops-arrow-${m.id}" onclick="scrollTops(event,'${m.id}')" onwheel="handleTopsWheel(event,'${m.id}')">▾</div>
+            <button type="button" class="tops-arrow${m.tops.length > 4 ? ' visible' : ''}" id="tops-arrow-${m.id}" aria-label="More results" onclick="scrollTops(event,'${m.id}')" onwheel="handleTopsWheel(event,'${m.id}')">▾</button>
           </div>
         </div>
       </div>
 
-      <div class="member-expand-hint" id="hint-${m.id}">${t('expand_hint')}</div>
+      <button type="button" class="member-expand-hint" id="hint-${m.id}" aria-expanded="false" aria-controls="panel-${m.id}" aria-labelledby="name-${m.id} hint-${m.id}">${t('expand_hint')}</button>
     </div>`;
   }).join('');
   if (gridId === 'playersGrid') balanceMemberGrid();
@@ -1303,18 +1320,20 @@ function fitTeam() {
 window.addEventListener('resize', balanceMemberGrid);
 document.fonts.ready.then(fitTeam);
 
+function setCardOpen(card, open) {
+  card.classList.toggle('expanded', open);
+  const hint = card.querySelector('.member-expand-hint');
+  if (!hint) return;
+  hint.textContent = t(open ? 'close_hint' : 'expand_hint');
+  hint.setAttribute('aria-expanded', String(open));
+}
 function toggleMember(e, id) {
   const card = e.currentTarget;
   const isOpen = card.classList.contains('expanded');
   // Close all
-  document.querySelectorAll('.member-card.expanded').forEach(c => {
-    c.classList.remove('expanded');
-    const hintEl = c.querySelector('[id^="hint-"]');
-    if (hintEl) hintEl.textContent = t('expand_hint');
-  });
+  document.querySelectorAll('.member-card.expanded').forEach(c => setCardOpen(c, false));
   if (!isOpen) {
-    card.classList.add('expanded');
-    document.getElementById('hint-' + id).textContent = t('close_hint');
+    setCardOpen(card, true);
     setTimeout(() => updateTopsArrow(id), 50);
   }
   const anyOpen = document.querySelector('.member-card.expanded');
@@ -1367,11 +1386,7 @@ window.addEventListener('resize', () => {
 
 document.addEventListener('click', e => {
   if (!e.target.closest('.member-card')) {
-    document.querySelectorAll('.member-card.expanded').forEach(c => {
-      c.classList.remove('expanded');
-      const hintEl = c.querySelector('[id^="hint-"]');
-      if (hintEl) hintEl.textContent = t('expand_hint');
-    });
+    document.querySelectorAll('.member-card.expanded').forEach(c => setCardOpen(c, false));
     document.getElementById('members').classList.remove('has-expanded');
   }
 });
@@ -1564,12 +1579,28 @@ function updateDynamicUI() {
   if (cropSub)   cropSub.textContent   = t('crop_sub');
 }
 
+let contactOpener = null;
 function openContactModal() {
-  document.getElementById('contactModal').classList.add('open');
+  contactOpener = document.activeElement;
+  const modal = document.getElementById('contactModal');
+  modal.classList.add('open');
+  modal.querySelector('.modal-close').focus();
 }
 function closeContactModal() {
   document.getElementById('contactModal').classList.remove('open');
+  if (contactOpener) contactOpener.focus({ preventScroll: true });
+  contactOpener = null;
 }
+// Esc chiude; Tab gira dentro la finestra
+document.getElementById('contactModal').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeContactModal(); return; }
+  if (e.key !== 'Tab') return;
+  const items = [...e.currentTarget.querySelectorAll('button, a[href]')];
+  const edge = e.shiftKey ? items[0] : items[items.length - 1];
+  if (document.activeElement !== edge) return;
+  e.preventDefault();
+  items[e.shiftKey ? items.length - 1 : 0].focus();
+});
 
 function renderAcademy() {
   const intro = document.querySelector('.academy-intro p');
