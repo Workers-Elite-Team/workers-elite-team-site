@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "targets": [
+    "index.html"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "index.html",
+      "file": "index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/uploads/favicon.png",
+      "line": 6,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/uploads/apple-touch-icon.png",
+      "line": 7,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap",
+      "line": 9,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#home",
+      "line": 605,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#home",
+      "line": 610,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#members",
+      "line": 611,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#academy",
+      "line": 612,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#guide",
+      "line": 613,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#videos",
+      "line": 614,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#home",
+      "line": 627,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#members",
+      "line": 628,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#academy",
+      "line": 629,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#guide",
+      "line": 630,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#videos",
+      "line": 631,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#members",
+      "line": 648,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#academy",
+      "line": 661,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#guide",
+      "line": 701,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/workers_elite_team?igsh=a3Q1bHU5Z3dyZ2F3",
+      "line": 711,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "mailto:lorenzomuselli001@gmail.com",
+      "line": 715,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#videos",
+      "line": 731,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.instagram.com/workers_elite_team?igsh=a3Q1bHU5Z3dyZ2F3",
+      "line": 742,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://youtube.com/@workers_elite_team",
+      "line": 746,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.tiktok.com/@workers.elite.tea?_r=1&_t=ZN-96ATmDi2tmA",
+      "line": 750,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://x.com/3Lavoratori",
+      "line": 754,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#home",
+      "line": 764,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "mailto:lorenzomuselli001@gmail.com",
+      "line": 768,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "mailto:sgottigabriele@gmail.com",
+      "line": 769,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://www.youtube.com/watch?v=",
+      "line": 1084,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://youtube.com/@workers_elite_team",
+      "line": 1112,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setLang",
+      "line": 618,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setLang",
+      "line": 619,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick goTo",
+      "line": 621,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleMobileMenu",
+      "line": 622,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeMobileMenu",
+      "line": 627,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeMobileMenu",
+      "line": 628,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeMobileMenu",
+      "line": 629,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeMobileMenu",
+      "line": 630,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeMobileMenu",
+      "line": 631,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick goTo",
+      "line": 644,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick goTo",
+      "line": 645,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 681,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 690,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openContactModal",
+      "line": 698,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick if",
+      "line": 705,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeContactModal",
+      "line": 707,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick cancelCrop",
+      "line": 778,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchCropTab",
+      "line": 781,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick switchCropTab",
+      "line": 782,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "oninput onZoomChange",
+      "line": 792,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick cancelCrop",
+      "line": 795,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick confirmCrop",
+      "line": 796,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleMember",
+      "line": 1221,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick scrollTops",
+      "line": 1255,
+      "file": "index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onwheel handleTopsWheel",
+      "line": 1255,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "noise",
+      "line": 39,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "langEN",
+      "line": 618,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "langIT",
+      "line": 619,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "hamburger",
+      "line": 622,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "mobileMenu",
+      "line": 625,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "home",
+      "line": 636,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "hero-canvas",
+      "line": 637,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "members",
+      "line": 652,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "playersGrid",
+      "line": 659,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "avatarFileInput",
+      "line": 660,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "academy",
+      "line": 665,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "contactModal",
+      "line": 705,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "guide",
+      "line": 724,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "guide-grid",
+      "line": 730,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "videos",
+      "line": 735,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "video-track",
+      "line": 761,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cropModal",
+      "line": 776,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "tabAvatar",
+      "line": 781,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "tabHero",
+      "line": 782,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cropSubtitle",
+      "line": 784,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cropViewport",
+      "line": 785,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cropImg",
+      "line": 786,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cropCircleOverlay",
+      "line": 788,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cropZoom",
+      "line": 792,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast",
+      "line": 805,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "toastMsg",
+      "line": 807,
+      "file": "index.html"
+    }
+  ]
+}

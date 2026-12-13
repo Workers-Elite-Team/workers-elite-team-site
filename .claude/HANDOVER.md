@@ -1,7 +1,7 @@
 # Session Handover
 
-**Generated:** 2026-12-07T15:03:12Z
-**Session ID:** a2b9e4e6-11f9-467e-a195-c5052cd91679
+**Generated:** 2026-12-13T20:13:14Z
+**Session ID:** 9fe9fb95-ba18-4715-a58d-5171600f5450
 **Project:** C:\Users\biker\Documents\repositories\workers-elite-team
 
 ---
@@ -12,13 +12,15 @@
 |---------------|-------|
 | Branch        | `modifica` |
 | Remote        | https://github.com/Workers-Elite-Team/workers-elite-team-site |
-| Last commit   | `f8356ea` â€” Email & sign |
-| Commit date   | 2026-12-07 15:41:15 +0100 |
+| Last commit   | `291edf0` â€” Fix unslop |
+| Commit date   | 2026-12-13 21:09:48 +0100 |
 | Commit author | FrancescoKun |
 
 ### Recent Commits (last 10)
 
 ```
+291edf0 Fix unslop
+5b261d4 Card Resize
 f8356ea Email & sign
 ed9223d social & contacts
 0c0d184 guide
@@ -27,8 +29,6 @@ dcc73eb Resize #2
 6d1411a restyle
 86192c6 resize
 b171c81 navigator
-ee02eea Editor
-d4630a2 rewind
 ```
 
 ---
@@ -39,7 +39,7 @@ d4630a2 rewind
 
 
 ### Unstaged changes
- 1 file changed, 29 insertions(+), 1 deletion(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 ### Staged files
 ```
@@ -48,7 +48,7 @@ none
 
 ### Modified (unstaged) files
 ```
-index.html
+api/admin-logic.js
 ```
 
 ### Untracked files
@@ -58,10 +58,15 @@ none
 
 ### All files touched this session (last 10 commits)
 ```
+(a.textContent.trim()
+(m.name
 .claude/HANDOVER.md
+.unslop-anything/visits/2026-12-13-2056-home.md
+.unslop-anything/wiring.json
 api/admin-logic.js
-b.length))
+document.getElementById('contactModal').classList.contains('open')))
 index.html
+r.fulfill({
 ```
 
 ---
@@ -69,70 +74,19 @@ index.html
 ## Diff (unstaged vs HEAD)
 
 ```diff
-diff --git a/index.html b/index.html
-index 0566dff..78e73f0 100644
---- a/index.html
-+++ b/index.html
-@@ -196,6 +196,12 @@ section > .section-arrow { position: absolute !important; z-index: 5 !important;
- .contact-footer { text-align: center; }
- .contact-footer .section-tag { margin: 0.8rem 0 0; }
+diff --git a/api/admin-logic.js b/api/admin-logic.js
+index e22f75d..1ca3cd8 100644
+--- a/api/admin-logic.js
++++ b/api/admin-logic.js
+@@ -246,7 +246,7 @@
+     const panel = document.createElement('div');
+     panel.id = 'adminHeroPanel';
+     panel.style.cssText = 'position:fixed;top:72px;right:20px;z-index:10000;background:#111;border:1px solid #c9a84c;border-radius:8px;width:220px;font-family:inherit;box-shadow:0 8px 32px rgba(0,0,0,0.7);';
+-    panel.innerHTML = '<div onclick="var b=document.getElementById(\'heroEditorBody\');b.style.display=b.style.display===\'none\'?\'block\':\'none\'" style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;border-bottom:1px solid #2a2a2a;cursor:pointer;user-select:none"><span style="font-size:0.7rem;color:#c9a84c;letter-spacing:0.15em;text-transform:uppercase;font-family:\'Orbitron\',sans-serif">Hero Editor (v1.0.9)</span><span style="color:#555;font-size:0.8rem">v</span></div><div id="heroEditorBody" style="padding:1rem;display:none"><input type="file" id="heroFileInput" accept="image/*" style="display:none" onchange="heroEditorAddImage(this)"><button onclick="document.getElementById(\'heroFileInput\').click()" style="display:block;width:100%;background:#222;border:1px solid #444;color:#c9a84c;padding:0.5rem;font-size:0.75rem;cursor:pointer;border-radius:4px;text-align:center;margin-bottom:0.75rem">Aggiungi immagine</button><button onclick="heroEditorSave()" style="width:100%;background:#c9a84c;color:#000;border:none;padding:0.5rem;font-weight:bold;font-size:0.75rem;border-radius:4px;cursor:pointer">Salva posizioni</button><div id="heroEditorStatus" style="text-align:center;font-size:0.72rem;color:#555;margin-top:0.5rem;min-height:1.2em"></div></div>';
++    panel.innerHTML = '<div onclick="var b=document.getElementById(\'heroEditorBody\');b.style.display=b.style.display===\'none\'?\'block\':\'none\'" style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;border-bottom:1px solid #2a2a2a;cursor:pointer;user-select:none"><span style="font-size:0.7rem;color:#c9a84c;letter-spacing:0.15em;text-transform:uppercase;font-family:\'Orbitron\',sans-serif">Style Editor (v1.0.9)</span><span style="color:#555;font-size:0.8rem">v</span></div><div id="heroEditorBody" style="padding:1rem;display:none"><input type="file" id="heroFileInput" accept="image/*" style="display:none" onchange="heroEditorAddImage(this)"><button onclick="document.getElementById(\'heroFileInput\').click()" style="display:block;width:100%;background:#222;border:1px solid #444;color:#c9a84c;padding:0.5rem;font-size:0.75rem;cursor:pointer;border-radius:4px;text-align:center;margin-bottom:0.75rem">Aggiungi immagine</button><button onclick="heroEditorSave()" style="width:100%;background:#c9a84c;color:#000;border:none;padding:0.5rem;font-weight:bold;font-size:0.75rem;border-radius:4px;cursor:pointer">Salva posizioni</button><div id="heroEditorStatus" style="text-align:center;font-size:0.72rem;color:#555;margin-top:0.5rem;min-height:1.2em"></div></div>';
+     document.body.appendChild(panel);
  
-+/* Finestre basse: intestazione del team piÃ¹ compatta, il resto lo fa fitTeam() */
-+@media (min-width: 769px) and (max-height: 950px) {
-+  #members .section-header { margin-bottom: 1.5rem; }
-+  #members .section-header .section-divider { margin: 0.8rem auto; }
-+}
-+
- /* Guide su una riga sola: le schede si stringono (fino a 170px) prima di andare a capo */
- @media (min-width: 769px) {
-   #guide .guide-grid { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
-@@ -462,6 +468,9 @@ footer { background: var(--black2); border-top: 1px solid var(--border); padding
-   /* HERO â€” evita sovrapposizioni delle immagini a posizione libera su aspect ratio tablet */
-   .hero-img-wrapper { display: none !important; }
- 
-+  /* TEAM â€” 4 card per riga: con 6 il testo viene tagliato */
-+  .member-card { flex: 0 0 calc((100% - 3 * 1.5rem) / 4); }
-+
- }
- 
- @media (max-width: 768px) {
-@@ -1263,7 +1272,7 @@ function balanceMemberGrid() {
-   const n = cards.length;
-   if (!n) return;
-   const w = window.innerWidth;
--  const max = w > 768 ? 6 : w > 480 ? 4 : 2;
-+  const max = w > 1024 ? 6 : w > 480 ? 4 : 2;
-   const perRow = Math.ceil(n / Math.ceil(n / max));
-   const gap = getComputedStyle(grid).rowGap;
-   for (let i = perRow; i < n; i += perRow) {
-@@ -1272,8 +1281,27 @@ function balanceMemberGrid() {
-     br.style.cssText = 'flex:0 0 100%;height:0;margin-top:-' + gap;
-     cards[i].before(br);
-   }
-+  fitTeam();
-+}
-+// In finestra: rimpicciolisce le card finchÃ© la sezione sta in una schermata
-+function fitTeam() {
-+  const grid = document.getElementById('playersGrid');
-+  const section = document.getElementById('members');
-+  if (!grid || section.classList.contains('has-expanded')) return;
-+  grid.style.zoom = '';
-+  if (window.innerWidth <= 768) return;
-+  let zoom = 1;
-+  // due passate: rimpicciolendo, i testi vanno a capo in modo diverso
-+  for (let pass = 0; pass < 2; pass++) {
-+    const overflow = section.offsetHeight - window.innerHeight;
-+    if (overflow <= 0) return;
-+    const height = grid.getBoundingClientRect().height;
-+    zoom = Math.max(0.6, zoom * (height - overflow) / height);
-+    grid.style.zoom = zoom;
-+  }
- }
- window.addEventListener('resize', balanceMemberGrid);
-+document.fonts.ready.then(fitTeam);
- 
- function toggleMember(e, id) {
-   const card = e.currentTarget;
+     heroEditorRefreshInteractive();
 ```
 
 ---
@@ -141,27 +95,22 @@ index 0566dff..78e73f0 100644
 
 *(Extracted from transcript â€” last 5 assistant responses)*
 
-- Ora le guide stanno su una riga finché c'è spazio: le schede si stringono prima di andare a capo.
+- Il controllo fallisce come previsto: pulsanti dell'hero coperti fino al 19%, 0 card su 9 raggiungibili, 12 fermate del Tab in finestre chiuse, Esc non chiude. Ora applico le correzioni.
+- Sì. Ho modificato `index.html` (51 righe aggiunte, 20 tolte), ma **non ho ancora verificato che le correzioni funzionino**. Niente commit, niente push, e il sito pubblicato è invariato.
 
-| Larghezza schermo | Guide su una riga |
-|---|---|
-| 1920 px | fino a 8 |
-| 1440 px | fino a 6 |
-| 900 px | fino a 4 |
+**Modifiche:**
+- **Punto 1, foto sull'hero:** sopra i 1024 px titolo, testo e pulsanti si ridimensionano per star...
+- Aprendo `localhost:8080` normalmente le foto dell'hero non si vedono, perché in locale mancano i file. Ti preparo uno script che apre il tuo sito locale con le foto di quello pubblicato.
+- Il server locale risponde. Lancia questo (lo script non l'ho ancora eseguito):
 
-Con le 4 guide attuali stanno su una riga in tutti e tre i casi. Oltre i limiti ...
-- Ho unito le due sezioni.
+```
+! node "C:/Users/biker/AppData/Local/Temp/claude/s/978432486155/scratchpad/guarda.js"
+```
 
-- La sezione **Contacts** non c'è più.
-- "For business inquiries", le email e la firma sono in fondo alla sezione Social, sotto i video. Ancora più in basso c'è la freccia che riporta alla Home.
-- La sezione ora si chiama **Social & Contacts** ("Social e Contatti" in italia...
-- Ora "For business inquiries", le email e la firma sono sul bordo inferiore della pagina. La freccia per tornare alla Home è subito sopra, e il resto della sezione è centrato nello spazio rimanente.
+Si apre una finestra di Chromium. Chiudila quando hai finito. Se le foto non compaiono subito, aspetta: pesano circa 1 MB l'u...
+- Fatto: il pannello admin ora si intitola **Style Editor (v1.0.9)**, in `api/admin-logic.js:249`.
 
-L'ho controllato con uno screenshot a 1920×1080. Nulla è ancora in commit.
-- Prima riproduco il problema a diverse dimensioni di finestra.
-- Ora in finestra le card del team si rimpiccioliscono in base allo spazio, e la sezione resta in una schermata senza arrivare ad Academy.
-
-- **Altezza ridotta:** le card scalano fino al 60%; ho compattato un po' anche l'intestazione. Con finestre normali (1600×800, 1536×730) le due file ci stanno, a ...
+Ho cambiato solo la scritta visibile. I nomi interni nel codice (`heroEditor…`) sono invariati, e il numero di versione anche. Per vederlo ricarica la pagina e rientra in modalità admin con **Ctrl+Shift...
 
 ---
 
