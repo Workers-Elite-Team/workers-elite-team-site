@@ -9,3 +9,4 @@ npm
 
 .vercel
 .env*.local
+graphify-out/
